@@ -14,3 +14,4 @@ const trainingEndpoint = process.env["VISION_TRAINING_ENDPOINT"];
 const predictionKey = process.env["VISION_PREDICTION_KEY"];
 const predictionResourceId = process.env["VISION_PREDICTION_RESOURCE_ID"];
 const predictionEndpoint = process.env["VISION_PREDICTION_ENDPOINT"];
+
