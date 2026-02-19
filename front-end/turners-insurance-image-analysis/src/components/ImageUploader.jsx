@@ -5,8 +5,11 @@ import styles from "./ImageUploader.module.css"
 
 function ImageUploader() {
 
-    // state to sotre selected image file
+    // state to store selected image file
     const [imageFile, setImageFile] = useState(null)
+
+    // state to store prediction
+    const [prediction, setPrediction] = useState(null);
     
 // function runs when user clicks upload button
     const handleUpload = async () => {
@@ -23,15 +26,26 @@ function ImageUploader() {
         try {
             // send image to backend/cloud
             const response = await axios.post(
-                "https://mission1turnerscars-prediction.cognitiveservices.azure.com/customvision/v3.0/Prediction/df120258-e53f-47fa-9cfc-f7fb96614ef8/classify/iterations/Turners%20Insurance%20-%20Car%20type%20classifier%20Iteration%208/image", formData,
+                "http://localhost:4000/predict", formData,
                 {
                     headers: {
                         // tells cloud I'm sending a file
-                    'Content-Type' : 'application/octet-stream'
+                    'Content-Type' : 'multipart/form-data'
                     }
                     
                 }
             );
+
+            // predictions from backend
+            const predictions = response.data.predictions;
+
+// sorting the predictions by their probability - highest probability put first
+const bestPrediction = predictions.sort(
+    (a,b) => b.probability - a.probability)[0];
+    
+    // best probability to be stored in state
+    setPrediction(bestPrediction);
+
             // if image upload is successful then
             console.log("Image successfully uploaded:", response.data);
             alert("Image successfully uploaded!");
@@ -46,6 +60,8 @@ function ImageUploader() {
 
   return (
     <div className={styles.imageUploaderContainer}>
+
+        {/* where you select image - the input box */}
         <input
         className={styles.inputBox}
         type="file"
@@ -57,6 +73,19 @@ function ImageUploader() {
         <button className={styles.formBtn} onClick={handleUpload}>
             Upload
         </button>
+
+        {/* displaying the result */}
+
+        {prediction && (
+            <div className={styles.resultContainer}>
+                <h2 className={styles.resultHeader}>Results:</h2>
+
+                {/* what the car type is */}
+                <p className={styles.carPara}> 
+                    Car Type: <b>{prediction.tagName}</b>
+                </p>
+                </div>
+        )}
     </div>
   )
 }
