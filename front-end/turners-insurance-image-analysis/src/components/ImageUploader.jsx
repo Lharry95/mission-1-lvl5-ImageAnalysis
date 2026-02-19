@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState } from 'react'
 import axios from "axios"
+import styles from "./ImageUploader.module.css"
 
 function ImageUploader() {
 
@@ -44,15 +45,16 @@ function ImageUploader() {
     }
 
   return (
-    <div>
+    <div className={styles.imageUploaderContainer}>
         <input
+        className={styles.inputBox}
         type="file"
         accept="image/*" //this makes sure only image files are allowed to be uploaded
         onChange={(e) => setImageFile(e.target.files[0])}
         />
 
         {/* button that'll trigger the upload */}
-        <button onClick={handleUpload}>
+        <button className={styles.formBtn} onClick={handleUpload}>
             Upload
         </button>
     </div>

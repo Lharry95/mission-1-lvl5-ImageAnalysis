@@ -1,4 +1,5 @@
 import ImageUploader from "./components/ImageUploader"
+import styles from "./App.module.css"
 
 
 function App() {
@@ -6,7 +7,7 @@ function App() {
 
   return (
     <>
-      <div>
+      <div className={styles.contentContainer}>
         <ImageUploader/>
       </div>
       

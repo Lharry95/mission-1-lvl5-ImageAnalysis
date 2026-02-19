@@ -1,0 +1,20 @@
+.imageUploaderContainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inputBox{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    
+}
+
+.formBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   
+}
