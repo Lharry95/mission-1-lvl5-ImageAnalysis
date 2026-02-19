@@ -39,8 +39,10 @@ function ImageUploader() {
             // predictions from backend
             const predictions = response.data.predictions;
 
-// sorting the predictions by their probability - highest probability put first
+// sorting the predictions by their probability 
 const bestPrediction = predictions.sort(
+
+    //  compare top two predictions, put highest probability first
     (a,b) => b.probability - a.probability)[0];
     
     // best probability to be stored in state
